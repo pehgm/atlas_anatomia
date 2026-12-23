@@ -130,13 +130,62 @@
             </p> <br> <br>
         </div>
 
-        <div class="slider">
-            <div class="slides">
-                <div class="slide"><a href="assets/legenda/sutura plana cortada.png" target="_blank" rel="noopener"><img class="img_slide_1" src="assets/legenda/sutura plana cortada.png" alt="Imagem de uma sutura plana"></a></div>
-                <div class="slide"><a href="assets/legenda/Sutura Serreada cortada.png" target="_blank" rel="noopener"><img class="img_slide_2" src="assets/legenda/Sutura Serreada cortada.png" alt="Imagem de sutura serrada"></a></div>
-                <div class="slide"><a href="assets/legenda/Gonfose cortada.png" target="_blank" rel="noopener"><img class="img_slide_3" src="assets/legenda/Gonfose cortada.png" alt="Imagem de uma gonfose"></a></div>
+        <section class="slider" aria-roledescription="carousel" aria-label="Galeria de articulações fibrosas">
+            <div class="slider-viewport">
+                <button class="slider-arrow slider-prev" type="button" data-direction="previous" aria-label="Imagem anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="slider-arrow slider-next" type="button" data-direction="next" aria-label="Próxima imagem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <div class="slides" tabindex="0" role="group" aria-label="Imagens de articulações fibrosas">
+                    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 de 3" data-marker-name="Ir para Sutura Plana" data-caption="Sutura Plana">
+                        <button type="button" class="slide-trigger" data-lightbox-index="0" aria-label="Ampliar imagem: Sutura Plana">
+                            <img class="img_slide_1" src="assets/legenda/sutura plana cortada.png" alt="Imagem de uma sutura plana">
+                            <span class="slide-caption">Sutura Plana</span>
+                        </button>
+                    </div>
+                    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3" data-marker-name="Ir para Sutura Serreada" data-caption="Sutura Serreada">
+                        <button type="button" class="slide-trigger" data-lightbox-index="1" aria-label="Ampliar imagem: Sutura Serreada">
+                            <img class="img_slide_2" src="assets/legenda/Sutura Serreada cortada.png" alt="Imagem de sutura serrada">
+                            <span class="slide-caption">Sutura Serreada</span>
+                        </button>
+                    </div>
+                    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3" data-marker-name="Ir para Gonfose" data-caption="Gonfose">
+                        <button type="button" class="slide-trigger" data-lightbox-index="2" aria-label="Ampliar imagem: Gonfose">
+                            <img class="img_slide_3" src="assets/legenda/Gonfose cortada.png" alt="Imagem de uma gonfose">
+                            <span class="slide-caption">Gonfose</span>
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
+
+            <div class="slider-footer">
+                <nav class="slider-markers" aria-label="Escolher imagem"></nav>
+                <p class="slider-hint">Deslize para ver as 3 imagens &bull; Toque para ampliar</p>
+            </div>
+            <p class="visually-hidden" id="slider-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <dialog id="img-lightbox" class="img-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+            <div class="lightbox-frame">
+                <button type="button" class="lightbox-close" aria-label="Fechar imagem ampliada">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+                <button type="button" class="lightbox-nav lightbox-prev" aria-label="Imagem anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="lightbox-nav lightbox-next" aria-label="Próxima imagem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <img id="lightbox-img" src="" alt="">
+                <div class="lightbox-meta">
+                    <span id="lightbox-caption" class="lightbox-caption"></span>
+                    <span id="lightbox-count" class="lightbox-count"></span>
+                </div>
+            </div>
+        </dialog>
 
         
         
@@ -229,5 +278,6 @@
     <script src="script.js"></script>
     <script src="script_quiz_artrologia.js"></script>
     <script src="script_header.js"></script>
+    <script src="script_artrologia_slider.js"></script>
 </body>
 </html>

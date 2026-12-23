@@ -294,75 +294,95 @@ h3{
 
 
 
-/* Ajustes para telas até 768px (tablets e celulares grandes) */
-@media (max-width: 768px) {
-    
-    body{
+/* Ajustes para telas até 844px (smartphones e tablets) */
+@media (max-width: 844px) {
+    body {
         box-sizing: border-box;
     }
-    
+
     .cabecalho {
         display: flex;
         justify-content: space-between;
-        padding: 10px 0;
+        align-items: center;
+        padding: 10px 14px;
     }
 
     .fundo_wallpaper {
-        position: relative;
-        min-width: 70%;
-        right: 17%;
-        padding: 0 0 7px;
+        position: static;
+        margin-left: 0;
+        width: 60%;
+        max-width: 240px;
+        height: auto;
         display: block;
     }
 
     .nome_site {
-        font-size: 12pt;
-        position: relative;
-        left: 20px;
-        color: #000000;
         display: none;
-        
     }
 
-    .logo_vet img{
-        width: 500%;
-        position: relative;
-        top: 14px;
-        left: 5%;
+    .logo_med_vet {
+        width: 48px;
+        position: static;
+        left: 0;
     }
 
+    .btn-sanduiche {
+        font-size: 1.4rem;
+        padding: 4px 10px;
+    }
+
+    .menu-lateral {
+        width: min(300px, 85vw);
+        left: calc(-1 * min(300px, 85vw));
+    }
 
     main {
-        background-color: #EBEBEB;
-        background: fixed;
         margin: 0;
     }
 
-    .titulo {
-        position: relative;
-        left: 50%;
-    }
-
-    .titulo_conteudo {
-        font-size: 25px;
-        text-align: center;
-        position: relative;
-        left: 30%;
+    .texto {
+        margin: 16px;
     }
 
     .sub_titulo_artigo {
-        font-size: 25pt;
-        padding: 20px 0 0 0;
+        font-size: clamp(1.5rem, 6.5vw, 2rem);
+        padding: 20px 12px 0;
     }
 
-    
     .texto_principal {
-        font-size: 18pt;
-        
+        font-size: 1.05rem;
+        line-height: 1.55;
+    }
+
+    .social_container {
+        padding: 16px;
+        min-height: auto;
+    }
+
+    .cargos_2,
+    .social_2 {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 24px 0 0;
+    }
+
+    .padrao_social_2 {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .texto_social_2 {
+        font-size: 1rem;
     }
 
     h3 {
-        font-size: 12pt;
+        font-size: 1.05rem;
+        text-align: center;
+    }
+
+    .logo_instagram_2 {
+        width: 52px;
     }
 
     .cargos, .social {

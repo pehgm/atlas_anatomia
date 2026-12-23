@@ -145,10 +145,35 @@
   <div class="cta-band">
     <div class="shell cta-inner">
       <h2>Conheça o conteúdo que a equipe preparou</h2>
-      <a class="btn" href="/artrologia.html">Explorar o conteúdo</a>
+      <button type="button" class="btn" id="exploreBtn" aria-haspopup="dialog" aria-controls="exploreDialog">Explorar o conteúdo</button>
     </div>
   </div>
 </main>
+
+<dialog id="exploreDialog" class="explore-dialog" closedby="any" aria-labelledby="exploreTitle">
+  <div class="explore-panel">
+    <div class="explore-head">
+      <h2 id="exploreTitle">Escolha um assunto</h2>
+      <button type="button" class="explore-close" id="exploreClose" aria-label="Fechar menu de assuntos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="explore-list" aria-label="Assuntos disponíveis">
+      <a class="explore-item" href="artrologia.html">
+        <span class="explore-name">Artrologia</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a class="explore-item" href="art_sinoviais.html">
+        <span class="explore-name">Articulações Sinoviais</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <a class="explore-item" href="art_pelvicos.html">
+        <span class="explore-name">Articulações dos Membros Pélvicos</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </nav>
+  </div>
+</dialog>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <script src="script_header.js"></script>
