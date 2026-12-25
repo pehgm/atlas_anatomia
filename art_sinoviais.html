@@ -88,8 +88,11 @@
             <br>
 
             <div class="img_teste">
-                <a href="assets/Cão_articulação_com_setas.jpeg" target="_blank" rel="noopener"><img src="assets/Cão_articulação_com_setas.jpeg" alt="Articulação Sinovial"></a>
+                <button type="button" class="img-lightbox-trigger" data-caption="Articulação Sinovial — A = Face Cranial · B = Face Cranial · C = Face Caudal" aria-label="Ampliar imagem: Articulação Sinovial">
+                    <img src="assets/Cão_articulação_com_setas.jpeg" alt="Articulação Sinovial">
+                </button>
                 <p class="legenda_img">A = Face Cranial B = Face Cranial C = Face Caudal</p>
+                <p class="img-zoom-hint">Toque na imagem para ampliar</p>
             </div>
 
             <p class="texto_principal">
@@ -214,8 +217,28 @@
     </div>
     </footer>
 
+    <dialog id="img-lightbox" class="img-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+        <div class="lightbox-frame">
+            <button type="button" class="lightbox-close" aria-label="Fechar imagem ampliada">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Imagem anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="Próxima imagem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-meta">
+                <span id="lightbox-caption" class="lightbox-caption"></span>
+                <span id="lightbox-count" class="lightbox-count"></span>
+            </div>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
     <script src="script_quiz_art_s.js"></script>
     <script src="script_header.js"></script>
+    <script src="script_lightbox.js"></script>
 </body>
 </html>

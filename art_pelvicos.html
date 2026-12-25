@@ -89,8 +89,11 @@
             <br>
 
             <div class="img_teste">
-                <a href="assets/Imagem1-art-pelvico.png" target="_blank" rel="noopener"><img src="assets/Imagem1-art-pelvico.png" alt="Articulação Sinovial"></a>
+                <button type="button" class="img-lightbox-trigger" data-caption="Regiões pélvica e coxa — saliências ósseas palpáveis" aria-label="Ampliar imagem: Regiões pélvica e coxa">
+                    <img src="assets/Imagem1-art-pelvico.png" alt="Fotografia e desenho representativo das regiões pélvica e coxa">
+                </button>
                 <p class="legenda_img">Fotografia e desenho representativo das regiões pélvica e coxa. As representações coloridas no desenho a direita correspondem às principais saliências ósseas palpáveis. Fonte: Done, S. H., Goody, P. C., Evans, S. A., & Stickland, N. C. (2010). Atlas colorido de anatomia veterinária do cão e gato (2ª ed.). GEN Guanabara Koogan.</p>
+                <p class="img-zoom-hint">Toque na imagem para ampliar</p>
             </div>         
             
             <br>
@@ -161,8 +164,11 @@
             <br>
 
             <div class="img_teste">
-                <a href="assets/Imagem2-art_pelvico.png" target="_blank" rel="noopener"><img src="assets/Imagem2-art_pelvico.png" alt="Articulação Sinovial"></a>
+                <button type="button" class="img-lightbox-trigger" data-caption="Articulação Coxofemoral — imagem anatômica" aria-label="Ampliar imagem: Articulação Coxofemoral">
+                    <img src="assets/Imagem2-art_pelvico.png" alt="Articulação coxofemoral">
+                </button>
                 <p class="legenda_img">Fonte: Done, S. H., Goody, P. C., Evans, S. A., & Stickland, N. C. (2010). Atlas colorido de anatomia veterinária do cão e gato (2ª ed.). GEN Guanabara Koogan.</p>
+                <p class="img-zoom-hint">Toque na imagem para ampliar</p>
             </div>
 
             <br>
@@ -222,8 +228,11 @@
 
 
             <div class="img_teste3">
-                <a href="assets/Imagem3-art_pelvicos.png" target="_blank" rel="noopener"><img src="assets/Imagem3-art_pelvicos.png" alt="Articulação Sinovial"></a>
+                <button type="button" class="img-lightbox-trigger" data-caption="Articulação do Membro Pélvico — vista anatômica" aria-label="Ampliar imagem: Articulação do Membro Pélvico">
+                    <img src="assets/Imagem3-art_pelvicos.png" alt="Articulação dos membros pélvicos">
+                </button>
                 <p class="legenda_img">Fonte: Done, S. H., Goody, P. C., Evans, S. A., & Stickland, N. C. (2010). Atlas colorido de anatomia veterinária do cão e gato (2ª ed.). GEN Guanabara Koogan.</p>
+                <p class="img-zoom-hint">Toque na imagem para ampliar</p>
             </div>
             <br>
 
@@ -281,8 +290,28 @@
     </div>
     </footer>
 
+    <dialog id="img-lightbox" class="img-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+        <div class="lightbox-frame">
+            <button type="button" class="lightbox-close" aria-label="Fechar imagem ampliada">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Imagem anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="Próxima imagem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-meta">
+                <span id="lightbox-caption" class="lightbox-caption"></span>
+                <span id="lightbox-count" class="lightbox-count"></span>
+            </div>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
     <script src="script_header.js"></script>
     <script src="cartao_flash.js"></script>
+    <script src="script_lightbox.js"></script>
 </body>
 </html>

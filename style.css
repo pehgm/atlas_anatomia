@@ -15,6 +15,7 @@
   }
  
   * { box-sizing: border-box; margin: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
   body { min-height: 100vh; background: var(--page-bg); color: var(--page-text); font-family: var(--body); }
   main { min-height: 60vh; display: grid; place-items: center; padding: 4rem 1.5rem; text-align: center; color: color-mix(in srgb, var(--page-text) 55%, transparent); }
   .wrap { max-width: 82rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
@@ -229,15 +230,15 @@
   :root { --card: #FFFFFF; --muted: #4F6B5A; --rule: #CFE3D5; --chip: #DDF1E3; }
   @media (prefers-color-scheme: dark) { :root { --card: #0F2A1B; --muted: #9DBBA8; --rule: #1F4531; --chip: #17382A; } }
  
-  main.about-page { display: block; min-height: 0; padding: 0; text-align: left; color: var(--page-text); }
+  main.about-page { display: block; min-height: 0; padding: 0; text-align: left; color: var(--page-text); overflow-x: hidden; overflow-x: clip; }
   .shell { max-width: 82rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
  
   /* abertura */
   .intro {
-    padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 4rem);
-    display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: end;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4.5vw, 3.5rem);
+    display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center;
   }
-  @media (min-width: 56rem) { .intro { grid-template-columns: 1.25fr .75fr; } }
+  @media (min-width: 56rem) { .intro { grid-template-columns: 1.1fr .9fr; } }
   .intro h1 {
     font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 1;
     font-size: clamp(2.75rem, 7vw, 5rem); color: var(--forest);
@@ -246,16 +247,23 @@
   .lead { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.55; max-width: 40rem; }
   .more { margin-top: 1rem; line-height: 1.65; color: var(--muted); max-width: 40rem; }
  
-  .facts-card { background: var(--card); border: 1px solid var(--rule); border-radius: 1.25rem; padding: .5rem 1.5rem; }
-  .facts-card div { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .facts-card { background: var(--card); border: 1px solid var(--rule); border-radius: 1.25rem; padding: .5rem 1.75rem; }
+  .facts-card div { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
   .facts-card div:last-child { border-bottom: 0; }
   .facts-card dt { font-size: .875rem; color: var(--muted); }
-  .facts-card dd { margin: .15rem 0 0; font-weight: 700; line-height: 1.35; }
+  .facts-card dd { margin: .2rem 0 0; font-weight: 700; line-height: 1.4; }
+  .facts-card dd.facts-purpose {
+    margin-top: .35rem;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: justify;
+    hyphens: auto;
+  }
  
   /* equipe */
   .team-title { font-family: var(--display); font-weight: 800; letter-spacing: -0.015em; font-size: clamp(1.75rem, 3.5vw, 2.5rem); color: var(--forest); }
   @media (prefers-color-scheme: dark) { .team-title { color: var(--mint); } }
-  .team { padding-block: 2.75rem clamp(3rem, 8vw, 6rem); display: grid; gap: clamp(3.5rem, 9vw, 7rem); }
+  .team { padding-block: 2.75rem clamp(3rem, 8vw, 6rem); display: grid; gap: clamp(3.5rem, 9vw, 7rem); overflow-x: hidden; overflow-x: clip; }
  
   .person { display: grid; grid-template-columns: 1fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
   @media (min-width: 56rem) {
