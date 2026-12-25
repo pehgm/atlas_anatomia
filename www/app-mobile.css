@@ -1,0 +1,201 @@
+/* Adaptações sutis para o aplicativo móvel, mantendo o visual idêntico ao site */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* Garante rolagem vertical livre e fluida em todas as páginas */
+html {
+  max-width: 100%;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  height: auto !important;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  min-height: 100vh;
+  height: auto !important;
+  padding-bottom: var(--sab);
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Evita seleção acidental apenas em controles de navegação (mantendo rolagem livre) */
+button, a.explore-item, .nav-btn, #menuBtn, #prev, #next {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y manipulation;
+}
+
+/* ========== TELA DE LOADING DO APP ========== */
+.atlas-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--sat) + 2rem) 2rem calc(var(--sab) + 1.75rem);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(42, 138, 75, 0.48) 0%, rgba(11, 63, 35, 0.98) 58%, #062414 100%),
+    #0b3f23;
+  color: #ffffff;
+  font-family: "Figtree", "Inter", system-ui, -apple-system, sans-serif;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.atlas-loader.atlas-loader--hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.atlas-loader__spacer {
+  height: 1.5rem;
+}
+
+.atlas-loader__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.atlas-loader__glow {
+  position: absolute;
+  top: -36px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167, 243, 190, 0.30) 0%, rgba(42, 138, 75, 0) 70%);
+  animation: atlasPulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.atlas-loader__logo {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  display: grid;
+  place-items: center;
+  animation: atlasFloat 2.6s ease-in-out infinite;
+}
+
+.atlas-loader__badge {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+}
+
+.atlas-loader__badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.atlas-loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #a7f3be;
+  border-right-color: rgba(167, 243, 190, 0.45);
+  animation: atlasSpin 1.15s linear infinite;
+}
+
+.atlas-loader__title {
+  position: relative;
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0.25rem 0 0;
+  color: #ffffff;
+}
+
+.atlas-loader__sub {
+  position: relative;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(214, 245, 223, 0.88);
+  margin: -0.65rem 0 0;
+}
+
+.atlas-loader__bar {
+  position: relative;
+  width: min(220px, 66vw);
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-top: 0.65rem;
+}
+
+.atlas-loader__bar::after {
+  content: "";
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #52c47a, #d8ffe4, #52c47a);
+  animation: atlasBar 1.25s ease-in-out infinite;
+}
+
+.atlas-loader__footer {
+  position: relative;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(214, 245, 223, 0.72);
+  margin: 0;
+}
+
+@keyframes atlasSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes atlasPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.72; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes atlasFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes atlasBar {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-loader__ring,
+  .atlas-loader__glow,
+  .atlas-loader__logo,
+  .atlas-loader__bar::after {
+    animation: none;
+  }
+}

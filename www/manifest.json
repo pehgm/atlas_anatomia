@@ -1,0 +1,24 @@
+{
+  "name": "Atlas de Anatomia Veterinária",
+  "short_name": "Atlas Anatomia",
+  "description": "Atlas educacional de Anatomia em Medicina Veterinária com conteúdo teórico, imagens e quizzes interativos.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3f23",
+  "theme_color": "#0b3f23",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/veterinario.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo veterinaria 200.png",
+      "sizes": "200x200",
+      "type": "image/png"
+    }
+  ]
+}

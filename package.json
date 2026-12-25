@@ -1,0 +1,23 @@
+{
+  "name": "atlas_anatomia-main---antigrativy",
+  "version": "1.0.0",
+  "description": "Site educacional desenvolvido como projeto de Iniciação Científica (iniciado em 01/01/2026) com o objetivo de facilitar e apoiar o estudo extraclasse de Anatomia em Medicina Veterinária, reunindo conteúdo teórico, imagens anatômicas e quizzes interativos de forma clara, visual e responsiva.",
+  "main": "cartao_flash.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}
